@@ -1,0 +1,114 @@
+{
+  "run_at": "2026-12-23T11:45:09",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4,
+  "threads": 4,
+  "python": "3.13.18",
+  "sherpa_onnx": "2.0.4",
+  "results": [
+    {
+      "model": "small",
+      "lang": "kk",
+      "n": 20,
+      "wer": 0.7592,
+      "cer": 0.2305,
+      "median_audio_s": 12.33,
+      "median_time_s": 8.82,
+      "max_time_s": 16.02,
+      "lang_id_accuracy": 0.55,
+      "checks": {
+        "T1": false,
+        "T3": false,
+        "T2": false,
+        "T4": false
+      },
+      "accepted_as_fallback": false
+    },
+    {
+      "model": "small",
+      "lang": "ru",
+      "n": 20,
+      "wer": 0.1379,
+      "cer": 0.0368,
+      "median_audio_s": 10.29,
+      "median_time_s": 4.02,
+      "max_time_s": 7.92,
+      "lang_id_accuracy": 1.0,
+      "checks": {
+        "T1": true,
+        "T3": false,
+        "T4": true
+      },
+      "accepted_as_fallback": false
+    },
+    {
+      "model": "small",
+      "lang": "en",
+      "n": 20,
+      "wer": 0.0554,
+      "cer": 0.0185,
+      "median_audio_s": 8.5,
+      "median_time_s": 2.42,
+      "max_time_s": 4.54,
+      "lang_id_accuracy": 1.0,
+      "checks": {
+        "T1": true,
+        "T3": true,
+        "T4": true
+      },
+      "accepted_as_fallback": true
+    },
+    {
+      "model": "turbo",
+      "lang": "kk",
+      "n": 20,
+      "wer": 0.2776,
+      "cer": 0.0852,
+      "median_audio_s": 12.33,
+      "median_time_s": 5.23,
+      "max_time_s": 9.11,
+      "lang_id_accuracy": 1.0,
+      "checks": {
+        "T1": false,
+        "T3": false,
+        "T2": true,
+        "T4": true
+      },
+      "accepted_as_fallback": false
+    },
+    {
+      "model": "turbo",
+      "lang": "ru",
+      "n": 20,
+      "wer": 0.0402,
+      "cer": 0.0096,
+      "median_audio_s": 10.29,
+      "median_time_s": 3.34,
+      "max_time_s": 4.94,
+      "lang_id_accuracy": 1.0,
+      "checks": {
+        "T1": true,
+        "T3": false,
+        "T4": true
+      },
+      "accepted_as_fallback": false
+    },
+    {
+      "model": "turbo",
+      "lang": "en",
+      "n": 20,
+      "wer": 0.0482,
+      "cer": 0.0173,
+      "median_audio_s": 8.5,
+      "median_time_s": 2.64,
+      "max_time_s": 4.33,
+      "lang_id_accuracy": 1.0,
+      "checks": {
+        "T1": true,
+        "T3": true,
+        "T4": true
+      },
+      "accepted_as_fallback": true
+    }
+  ]
+}
