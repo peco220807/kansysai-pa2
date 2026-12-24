@@ -1,8 +1,12 @@
-# PoC: self-hosted speech recognition without a GPU
+# PoC: self-hosted speech recognition with and without a GPU
 
 Capstone Assignment 2, part D. Owner: Symbat Saparbay. Risks: R1 (Kazakh accuracy) and R2 (no GPU). Decision: ADR-1.
 
-## 1. Technical question (fixed before the run)
+## 1. Technical questions
+
+Added on 24 December, before the run in section 6: does the university model meet the same criteria?
+
+Fixed on 23 December, before the first run:
 
 If the university GPU is not available, can base Whisper running on a CPU replace `aitu-ai/stt-kk-ru-w2v`
 and still meet the PA1 targets for Kazakh, Russian and English?
@@ -60,5 +64,25 @@ Only English passes. Russian is accurate, but the time is above 3 s. Kazakh fail
 The first trial was stopped: sherpa-onnx cuts text after 6 tokens per second by default, and Kazakh needs more. The limit
 was raised in `run_poc.py`, and the full run was started again. Criteria and recordings did not change.
 
-Limits: 20 recordings per language, read sentences instead of work commands, no mixed speech, one computer.
-The university model was not run, because it is private and needs a GPU.
+Limits of the Whisper test: 20 recordings per language, read sentences instead of work commands, no mixed speech, one computer.
+
+## 6. University model, 24 December 2026
+
+`PA2_aitu_stt_colab.ipynb` runs `aitu-ai/stt-kk-ru-w2v` on the same 60 recordings with the same metrics. The model is private:
+you need a Hugging Face account with access to it. The notebook asks for a Read token and for `poc60.zip`
+(the recordings from `data/` as FLAC, with the manifest). It does not save the token.
+
+Google Colab, Tesla T4, full precision, without the language model. CPU: 2 cores, first 10 recordings per language.
+All recognised texts are in `results/aitu_stt_results.json`.
+
+| Device | Language | n | WER | CER | Median time | WER without digits in the reference | Accepted |
+|---|---|---|---|---|---|---|---|
+| GPU | kk | 20 | 16.1 % | 6.8 % | 0.45 s | 8.1 % (n = 14) | no |
+| GPU | ru | 20 | 11.5 % | 6.2 % | 0.32 s | 6.6 % (n = 16) | yes |
+| GPU | en | 20 | 100.0 % | 99.2 % | 0.32 s | 100.0 % (n = 16) | no |
+| CPU | kk | 10 | 16.1 % | 6.5 % | 11.88 s | 5.1 % (n = 7) | no |
+| CPU | ru | 10 | 11.0 % | 5.7 % | 8.62 s | 7.6 % (n = 8) | no |
+| CPU | en | 10 | 100.0 % | 98.6 % | 6.50 s | 100.0 % (n = 10) | no |
+
+Kazakh is just above the 15 % limit. The model writes numbers as words, and the references have digits, so correct numbers count
+as errors. English does not work. On a CPU the model is too slow.
