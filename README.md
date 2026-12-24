@@ -72,6 +72,16 @@ The prototype uses sample commands and sample board data. It must not be present
 
 Work is tracked in [YouTrack](https://ai-kanban-thesis.youtrack.cloud/projects/DEMO). Changes are developed in task branches and submitted through GitHub pull requests for teammate review. New branches, commits, and pull requests should reference their YouTrack issue ID. Each completed issue should link to its reviewed deliverable.
 
+## Assignment 2: PoC and backend
+
+This copy continues the project for Capstone Assignment 2. The original repository is
+[aqinaq/kansysai](https://github.com/aqinaq/kansysai); its history up to `be6a089` is kept unchanged.
+
+- [`poc/stt/`](poc/stt/README.md): speech recognition on a CPU for Kazakh, Russian and English, with results.
+- [`backend/`](backend/README.md): first end-to-end path, from a text command to confirmed tasks. Voice input and the LLM
+  parser are not implemented yet.
+- [`docs/pa2/`](docs/pa2/): draft of the report. [`docs/ai-log.md`](docs/ai-log.md): log of AI use.
+
 ## Run the speech-to-text benchmark tests
 
 The [`benchmarks/`](benchmarks/) folder contains the speech-to-text benchmark used for the technology selection ([BE-03](docs/be-03/BE03.pdf)) and its unit tests. The unit tests use stub models to check the language-routing policy and the auto/hint evaluation modes; they do not need audio files, model weights or a GPU.
