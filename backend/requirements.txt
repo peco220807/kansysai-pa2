@@ -1,0 +1,8 @@
+fastapi==0.168.4
+uvicorn
+sqlalchemy>=2.0
+psycopg[binary]
+argon2-cffi
+pyjwt
+httpx
+pytest
